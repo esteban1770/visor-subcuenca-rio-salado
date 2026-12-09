@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publicación de información propia | Subcuenca Río Salado</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/ol@v10.6.1/ol.css">
+
+<style>
+:root {
+    --verde-oscuro: #214b3b;
+    --verde: #39745a;
+    --verde-claro: #e8f0eb;
+    --tierra: #b58a55;
+    --fondo: #f3f6f3;
+    --texto: #26332c;
+    --borde: #d9e2dc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.55;
+}
+
+.topbar {
+    background: #fff;
+    border-bottom: 4px solid var(--tierra);
+    padding: 16px 22px;
+}
+
+.topbar-inner {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.logo-uasb {
+    width: 112px;
+    height: auto;
+    max-height: 100px;
+    object-fit: contain;
+}
+
+.university-text { min-width: 0; }
+.university-text .university {
+    color: var(--verde-oscuro);
+    font-weight: 700;
+    font-size: 19px;
+    margin: 0 0 3px;
+}
+.university-text p { margin: 2px 0; color: #526158; }
+
+.hero {
+    background: linear-gradient(120deg, #214b3b, #39745a);
+    color: white;
+    padding: 30px 22px 32px;
+}
+.hero-inner { max-width: 1150px; margin: auto; }
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #d9e9df;
+    margin: 0 0 8px;
+}
+.hero h1 { margin: 0; font-size: clamp(25px, 4vw, 34px); line-height: 1.2; }
+.hero .subtitle { margin: 10px 0 0; color: #e6eee8; font-size: 16px; }
+
+main { max-width: 1150px; margin: 26px auto; padding: 0 18px; }
+
+section {
+    background: #fff;
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(33, 75, 59, 0.045);
+}
+
+h2 {
+    color: var(--verde-oscuro);
+    font-size: 20px;
+    margin: 0 0 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #e5ece7;
+}
+
+.intro { margin: 0 0 15px; color: #58665e; }
+
+#map {
+    height: 500px;
+    width: 100%;
+    border: 1px solid #cbd7ce;
+    border-radius: 6px;
+    background: #edf1ee;
+    overflow: hidden;
+}
+
+.layer-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 14px 0 17px;
+    padding: 13px 15px;
+    background: #f5f8f5;
+    border: 1px solid #e2eae4;
+    border-radius: 6px;
+}
+.layer-list label { font-size: 14px; cursor: pointer; }
+.layer-list input { accent-color: var(--verde); margin-right: 5px; }
+
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.links a {
+    display: block;
+    padding: 12px 14px;
+    color: var(--verde-oscuro);
+    text-decoration: none;
+    background: var(--verde-claro);
+    border: 1px solid #d5e3d9;
+    border-radius: 6px;
+    font-weight: 600;
+}
+.links a:hover { background: #dcebe1; text-decoration: underline; }
+
+.form-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+.field { flex: 1 1 190px; }
+.field label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
+.field input {
+    width: 100%; padding: 10px 11px; border: 1px solid #bdcbc1;
+    border-radius: 5px; font-size: 15px; background: #fff;
+}
+.field input:focus { outline: 2px solid #b8d2c1; border-color: var(--verde); }
+
+button {
+    padding: 11px 18px; color: white; background: var(--verde);
+    border: 0; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 14px;
+}
+button:hover { background: var(--verde-oscuro); }
+
+.note { color: #59675f; font-size: 13px; line-height: 1.55; }
+#message { font-weight: 600; }
+
+footer {
+    margin-top: 30px; text-align: center; padding: 20px 16px;
+    color: #e8eee9; background: var(--verde-oscuro); font-size: 13px;
+}
+footer p { margin: 3px 0; }
+
+@media (max-width: 600px) {
+    .topbar-inner { align-items: flex-start; gap: 13px; }
+    .logo-uasb { width: 78px; }
+    .university-text .university { font-size: 16px; }
+    .university-text p { font-size: 13px; }
+    .hero { padding: 24px 18px; }
+    main { padding: 0 11px; margin: 16px auto; }
+    section { padding: 16px; }
+    #map { height: 390px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+    <div class="hero-inner">
+        <h1>Servicios geográficos – Subcuenca Río Salado</h1>
+        <p class="subtitle">Visualización y consulta de información geográfica mediante servicios OGC.</p>
+    </div>
+</header>
+
+<main>
+
+<section>
+    <h2>1. Visualización WMS – operación GetMap</h2>
+
+    <p class="intro">
+        Visor cartográfico de las capas publicadas en GeoServer mediante el servicio WMS.
+        Active el grupo completo o consulte las capas individuales.
+    </p>
+
+    <div class="layer-list">
+        <label><input type="checkbox" id="showGroup" checked>
+        Grupo de capas</label>
+
+        <label><input type="checkbox" id="showEvents">
+        Eventos de riesgo</label>
+
+        <label><input type="checkbox" id="showDrainage">
+        Red de drenaje</label>
+
+        <label><input type="checkbox" id="showBasin">
+        Subcuenca Río Salado</label>
+
+        <label><input type="checkbox" id="showClimate">
+        Zonificación climática</label>
+    </div>
+
+    <div id="map"></div>
+
+    <p id="mapMessage" class="note">
+        Visor WMS de la Subcuenca Río Salado.
+    </p>
+</section>
+
+<section>
+    <h2>2. Descarga de capas vectoriales – Shapefile</h2>
+
+    <p class="intro">
+        Seleccione la información que desea obtener. Las capas se solicitan
+        mediante el servicio WFS de GeoServer en formato Shapefile comprimido.
+    </p>
+
+    <div class="links">
+
+        <a href="https://geoserver.idesinde.com:8443/geoserver/navarro/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=navarro:eventos_de_riesgo&outputFormat=SHAPE-ZIP">
+        Descargar Eventos de riesgo (Shapefile)</a>
+
+        <a href="https://geoserver.idesinde.com:8443/geoserver/navarro/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=navarro:red_de_drenaje&outputFormat=SHAPE-ZIP">
+        Descargar Red de drenaje (Shapefile)</a>
+
+        <a href="https://geoserver.idesinde.com:8443/geoserver/navarro/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=navarro:subcuenca_rio_salado&outputFormat=SHAPE-ZIP">
+        Descargar Subcuenca Río Salado (Shapefile)</a>
+
+        <a href="https://geoserver.idesinde.com:8443/geoserver/navarro/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=navarro:zonificacion_climatica&outputFormat=SHAPE-ZIP">
+        Descargar Zonificación climática (Shapefile)</a>
+
+    </div>
+</section>
+
+<section>
+    <h2>3. Descarga del MDT – WCS (GeoTIFF)</h2>
+
+    <p class="intro">
+        Introduzca la resolución espacial de salida. La solicitud se realiza mediante
+        WCS GetCoverage para la cobertura <strong>sinde:OIII-A2d-A1</strong>, en
+        EPSG:32717, formato GeoTIFF e interpolación Bicubic (convolución cúbica).
+    </p>
+
+    <div class="form-row">
+
+        <div class="field">
+            <label for="resx">Resolución X (metros)</label>
+            <input id="resx" type="number"
+            min="0.000001" step="any" value="10">
+        </div>
+
+        <div class="field">
+            <label for="resy">Resolución Y (metros)</label>
+            <input id="resy" type="number"
+            min="0.000001" step="any" value="10">
+        </div>
+
+        <button id="getRaster">
+            Descargar MDT (GeoTIFF)
+        </button>
+
+    </div>
+
+    <p id="message" class="note"></p>
+</section>
+
+</main>
+
+<footer>
+    <p><strong>Estudiante: Esteban Navarro</strong></p>
+    <p><strong>Universidad Andina Simón Bolívar</strong></p>
+    <p>Maestría en Teledetección y Sistemas de Información Geográfica</p>
+    <p>Módulo 1 – Unidad 14: Arquitectura web en servicios</p>
+    <p>Tarea 1: Publicación de información propia</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/ol@v10.6.1/dist/ol.js"></script>
+
+<script>
+
+(function () {
+
+    const geoserver =
+    'https://geoserver.idesinde.com:8443/geoserver';
+
+    const wmsUrl = geoserver + '/wms';
+
+    function createWmsLayer(name, visible) {
+
+        return new ol.layer.Image({
+
+            visible: visible,
+
+            source: new ol.source.ImageWMS({
+
+                url: wmsUrl,
+
+                params: {
+                    'LAYERS': name,
+                    'VERSION': '1.1.1',
+                    'FORMAT': 'image/png',
+                    'TRANSPARENT': true,
+                    // Solicita a GeoServer una imagen con mayor densidad de píxeles.
+                    'FORMAT_OPTIONS': 'dpi:180'
+                },
+
+                // Amplía la imagen solicitada respecto al área visible del mapa.
+                // Esto ayuda a conservar nitidez al ajustar el visor.
+                ratio: 1.5,
+                serverType: 'geoserver',
+                hidpi: true
+
+            })
+
+        });
+
+    }
+
+    // Capas WMS
+
+    const group =
+    createWmsLayer('navarro:navarromapa', true);
+
+    const events =
+    createWmsLayer('navarro:eventos_de_riesgo', false);
+
+    const drainage =
+    createWmsLayer('navarro:red_de_drenaje', false);
+
+    const basin =
+    createWmsLayer('navarro:subcuenca_rio_salado', false);
+
+    const climate =
+    createWmsLayer('navarro:zonificacion_climatica', false);
+
+
+    // Visor sin mapa base de OpenStreetMap
+
+    const map = new ol.Map({
+
+        target: 'map',
+
+        layers: [
+            group,
+            climate,
+            basin,
+            drainage,
+            events
+        ],
+
+        view: new ol.View({
+
+            center: ol.proj.fromLonLat([-77.4, 1.32]),
+
+            zoom: 11.5
+
+        })
+
+    });
+
+    // Actualiza el tamaño del mapa cuando cambia el espacio disponible,
+    // por ejemplo, al abrir la página o mostrarla dentro de Google Sites.
+    map.updateSize();
+    window.addEventListener('resize', function () {
+        map.updateSize();
+    });
+
+    if ('ResizeObserver' in window) {
+        const mapResizeObserver = new ResizeObserver(function () {
+            map.updateSize();
+        });
+        mapResizeObserver.observe(document.getElementById('map'));
+    }
+
+
+    // Controles de visualización
+
+    const switches = [
+
+        ['showGroup', group],
+        ['showEvents', events],
+        ['showDrainage', drainage],
+        ['showBasin', basin],
+        ['showClimate', climate]
+
+    ];
+
+    switches.forEach(function (item) {
+
+        const checkbox =
+        document.getElementById(item[0]);
+
+        checkbox.addEventListener('change', function () {
+
+            item[1].setVisible(checkbox.checked);
+
+            if (item[0] === 'showGroup' &&
+                checkbox.checked) {
+
+                switches.slice(1).forEach(function (other) {
+
+                    document.getElementById(other[0]).checked = false;
+
+                    other[1].setVisible(false);
+
+                });
+
+            }
+
+            if (item[0] !== 'showGroup' &&
+                checkbox.checked) {
+
+                document.getElementById('showGroup').checked = false;
+
+                group.setVisible(false);
+
+            }
+
+        });
+
+    });
+
+
+    // Descarga del MDT mediante WCS
+
+    document.getElementById('getRaster').addEventListener('click', function () {
+
+    const resx = Number(document.getElementById('resx').value);
+    const resy = Number(document.getElementById('resy').value);
+    const message = document.getElementById('message');
+
+    if (!Number.isFinite(resx) || !Number.isFinite(resy) || resx <= 0 || resy <= 0) {
+        message.textContent = 'Ingrese resoluciones X e Y mayores que cero.';
+        return;
+    }
+
+    const parameters = new URLSearchParams({
+        service: 'WCS',
+        version: '1.0.0',
+        request: 'GetCoverage',
+        coverage: 'sinde:OIII-A2d-A1',
+        crs: 'EPSG:32717',
+        response_crs: 'EPSG:32717',
+        bbox: '875769.0515514062,9988465.292274594,878092.7003451278,9990773.930417193',
+        format: 'GeoTIFF',
+        resx: String(resx),
+        resy: String(resy),
+        interpolation: 'bicubic'
+    });
+
+    const requestUrl = 'https://geoserver.idesinde.com:8443/geoserver/sinde/wcs?' + parameters.toString();
+
+    message.textContent = 'Generando el MDT en formato GeoTIFF...';
+
+    window.location.href = requestUrl;
+});
+
+})();
+
+</script>
+
+</body>
+</html>
